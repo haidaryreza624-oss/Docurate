@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>My Uploads</h2>
+  <div class="row">
+    {% for doc in documents %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          <img src="{{ doc.cover_image.url }}" class="card-img-top" alt="{{ doc.title }}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ doc.title }}</h5>
+            <p class="card-text">{{ doc.description|truncatechars:120 }}</p>
+            <div class="mt-auto">
+              <p class="mb-2"><strong>Avg:</strong> {{ doc.average_rating|default:0|floatformat:1 }} / 5
+                <br><small class="text-muted">Downloads: {{ doc.downloads_count }}</small></p>
+              <a href="{% url 'document_detail' doc.pk %}" class="btn btn-primary btn-sm">View</a>
+              <a href="{% url 'edit_document' doc.pk %}" class="btn btn-secondary btn-sm">Edit</a>
+              <a href="{% url 'delete_document' doc.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>You have not uploaded any documents yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

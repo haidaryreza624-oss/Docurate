@@ -1,0 +1,129 @@
+/* DocuRate custom styles */
+:root{
+  --card-radius: .5rem;
+  --muted:#6c757d;
+}
+.cover-thumb{
+  width:100%;
+  overflow:hidden;
+  border-top-left-radius: var(--card-radius);
+
+.cover-thumb .overlay-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+.cover-thumb:hover .overlay-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #0d6efd;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+.btn-download svg { fill: #fff; }
+.btn-download:hover { background: #0b5ed7; color: #fff; }
+  border-top-right-radius: var(--card-radius);
+}
+.cover-thumb img{width:100%;height:auto;object-fit:contain;display:block}
+.card-overlay-title{
+  position:absolute;left:0;right:0;bottom:0;padding:.5rem .75rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));color:#fff
+}
+.card-small { border-radius: var(--card-radius); overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.06); border: none; }
+
+/* JS-driven masonry container */
+.masonry-js { display:flex; gap:12px; align-items:flex-start; width:100%; box-sizing:border-box }
+.masonry-col { display:flex; flex-direction:column; gap:12px; flex:1 1 0 }
+.masonry-item { width:100%; }
+.masonry-item .card-small { display:block }
+.masonry-item .cover-thumb img { width:100%; height:auto; display:block }
+
+/* Adjust card spacing and prevent wrapping of footer actions */
+.card-small .p-3 { padding: 12px; }
+.card-footer-actions { display:flex; align-items:center; gap:8px; flex-wrap:nowrap }
+.card-small .p-3 .d-flex.justify-content-between { gap:8px; flex-wrap:nowrap }
+.rating-badge { flex-shrink:0; }
+.btn-download, .card-small .p-3 .btn { white-space:nowrap; flex-shrink:0 }
+
+/* Download button style to match View button but with clear download icon */
+.btn-download{ display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .6rem; border-radius:.35rem; background:#0d6efd; color:#fff; text-decoration:none; font-size:.9rem }
+.btn-download svg{ width:16px; height:16px; fill:#fff }
+.btn-download:hover{ background:#0b5ed7 }
+
+/* Hover overlay actions: show view icon on image hover */
+.cover-thumb .overlay-actions{position:absolute;right:.5rem;top:.5rem;display:flex;gap:.4rem;opacity:0;transition:opacity .18s ease}
+.cover-thumb:hover .overlay-actions{opacity:1}
+.overlay-actions .icon-btn{background:rgba(255,255,255,0.9);border-radius:.35rem;padding:.35rem;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,0.06)}
+
+/* Overlay actions on hover (view/download icons) */
+.cover-thumb { position: relative; }
+.overlay-actions {
+  position: absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:.5rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.25));
+  opacity: 0; transition: opacity .18s ease, transform .18s ease; transform: translateY(6px);
+}
+.cover-thumb:hover .overlay-actions { opacity: 1; transform: translateY(0); }
+.overlay-actions .btn { opacity: .95 }
+.overlay-actions .btn svg { vertical-align:middle }
+@media (max-width: 767px) {
+  .masonry { column-count: 1; }
+}
+.doc-meta{ font-size: .9rem; color:var(--muted); }
+.rating-badge{ color:#fff;background:#000;padding:.18rem .45rem;border-radius:.25rem;font-weight:600 }
+.download-badge{ background:transparent;border:1px solid #ddd;color:inherit;padding:.25rem .5rem;border-radius:.25rem }
+.star{ color:#ffc107; font-size:1rem }
+.detail-cover{ width:100%; height:auto; object-fit:contain; border-radius:.5rem; max-height:520px }
+.uploader-box{ display:flex; align-items:center; gap:.75rem }
+.uploader-avatar{ width:48px; height:48px; border-radius:50%; background:#e9ecef; display:flex; align-items:center; justify-content:center; font-weight:700; color:#495057 }
+.suggestion-img{ width:48px; height:48px; object-fit:cover; border-radius:.25rem }
+
+@media(max-width:768px){ .cover-thumb{height:180px} .detail-cover{height:220px} }
+
+/* Masonry layout for homepage similar to Google Images */
+/* Responsive rules: adjust via JS columns but include safe fallbacks for narrow viewports */
+@media(max-width:767px){ .masonry-item { width:100% } }
+
+/* Slightly larger masonry gap for better spacing on wider screens */
+.masonry-js { gap:14px }
+
+/* Override: denser columns on very wide screens for Google Images-like packing */
+@media (min-width:1800px) { .masonry { column-count: 7; } }
+@media (min-width:1600px) and (max-width:1799px) { .masonry { column-count: 6; } }
+@media (min-width:1400px) and (max-width:1599px) { .masonry { column-count: 5; } }
+@media (min-width:1200px) and (max-width:1399px) { .masonry { column-count: 4; } }
+@media (min-width:992px) and (max-width:1199px) { .masonry { column-count: 3; } }
+@media (min-width:768px) and (max-width:991px) { .masonry { column-count: 2; } }
+
+/* Hover overlay actions */
+.cover-thumb { position: relative; }
+.tile-overlay {
+  position: absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .18s ease-in-out; background: linear-gradient(180deg, rgba(0,0,0,0.0) 40%, rgba(0,0,0,0.45) 100%);
+}
+.masonry-item:hover .tile-overlay { opacity:1; }
+.overlay-actions { display:flex; gap:8px; }
+.overlay-btn { background: rgba(255,255,255,0.95); border-radius:6px; padding:.4rem; display:inline-flex; align-items:center; justify-content:center; color:#222; text-decoration:none }
+.overlay-btn svg{ display:block }
+
+/* Download button style on card footer */
+.btn-download-small{ display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .5rem; border-radius:.35rem; border:1px solid #ddd; background:#fff }
+.btn-download-small svg{ width:16px; height:16px }
+
+/* Ensure image covers width and card adjusts height to image */
+.masonry-item .card-small { display:block; }
+.masonry-item .cover-thumb img { width:100%; height:auto; display:block }

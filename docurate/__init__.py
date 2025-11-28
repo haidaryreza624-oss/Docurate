@@ -1,0 +1,1 @@
+# DocuRate Django project package

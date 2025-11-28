@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <h1 class="mb-4">All Documents</h1>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div></div>
+    <form id="sort-form" class="d-flex align-items-center" method="get">
+      <label class="me-2 mb-0">Sort:</label>
+      <select id="sort-by" name="sort_by" class="form-select form-select-sm me-2" style="width:auto">
+        <option value="date" {% if current_sort_by == 'date' %}selected{% endif %}>Date</option>
+        <option value="downloads" {% if current_sort_by == 'downloads' %}selected{% endif %}>Downloads</option>
+        <option value="rating" {% if current_sort_by == 'rating' %}selected{% endif %}>Rating</option>
+        <option value="title" {% if current_sort_by == 'title' %}selected{% endif %}>Title</option>
+      </select>
+      <select id="order" name="order" class="form-select form-select-sm me-2" style="width:auto">
+        <option value="desc" {% if current_order == 'desc' %}selected{% endif %}>Desc</option>
+        <option value="asc" {% if current_order == 'asc' %}selected{% endif %}>Asc</option>
+      </select>
+    </form>
+  </div>
+
+  <div class="masonry-js">
+    {% for doc in documents %}
+      <div class="masonry-item">
+        <div class="card-small">
+            <div class="cover-thumb position-relative">
+              <img src="{{ doc.cover_image.url }}" alt="{{ doc.title }}" loading="lazy">
+              <div class="tile-overlay">
+                <div class="overlay-actions">
+                  <a class="overlay-btn" href="{% if user.is_authenticated %}{% url 'document_detail' doc.pk %}{% else %}{% url 'login' %}?next={% url 'document_detail' doc.pk %}{% endif %}" title="View">
+                    <!-- eye icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM8 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/><path d="M8 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="card-overlay-title">
+                <div style="font-weight:700">{{ doc.title }}</div>
+              </div>
+            </div>
+          <div class="p-3">
+            <p class="mb-2 doc-meta">{{ doc.description|truncatechars:140 }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-2">
+                <span class="rating-badge">★ {{ doc.average_rating|default:0|floatformat:1 }}</span>
+                <small class="text-muted">({{ doc.rating_count }})</small>
+              </div>
+              <div class="d-flex align-items-center">
+                <a href="{% if user.is_authenticated %}{% url 'download_document' doc.pk %}{% else %}{% url 'login' %}?next={% url 'download_document' doc.pk %}{% endif %}" class="btn-download" title="Download">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0a3.5 3.5 0 0 0-3.468 3.004A3.5 3.5 0 0 0 1 6.5C1 7.328 1.596 8 2.5 8h1.086A2 2 0 1 0 6.5 12H9a2 2 0 1 0 2.914-3.999A3.5 3.5 0 0 0 8 0zm0 6.5a.5.5 0 0 1 .5.5v4.793l1.646-1.647a.5.5 0 1 1 .708.708l-2.5 2.5a.5.5 0 0 1-.708 0l-2.5-2.5a.5.5 0 0 1 .708-.708L7.5 11.793V7a.5.5 0 0 1 .5-.5z"/></svg>
+                  <span>Download</span>
+                </a>
+                <a href="{% if user.is_authenticated %}{% url 'document_detail' doc.pk %}{% else %}{% url 'login' %}?next={% url 'document_detail' doc.pk %}{% endif %}" class="btn btn-sm btn-outline-primary ms-2">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No documents yet.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav>
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if current_query %}{{ current_query }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+          </li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if current_query %}{{ current_query }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+
+{% block extra_scripts %}
+  <script src="{% static 'js/masonry.js' %}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // init with a target item width and gap (px) — larger width to avoid button wrapping
+      if (window.SimpleMasonry) new SimpleMasonry('.masonry-js', '.masonry-item', 260, 14);
+    });
+  </script>
+{% endblock %}
+
+{% endblock %}

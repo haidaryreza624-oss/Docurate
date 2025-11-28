@@ -1,0 +1,21 @@
+/* Minimal local fallback CSS to allow offline styling if CDN unavailable.
+   This is intentionally small — for full Bootstrap please download the official files into static/vendor/ */
+:root{--bs-body-bg:#fff;--bs-body-color:#212529}
+html,body{height:100%;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+.container{width:100%;max-width:960px;margin:0 auto;padding:0 15px}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:#f8f9fa;border-bottom:1px solid #e5e5e5}
+.navbar .navbar-brand{font-weight:600}
+.btn{display:inline-block;padding:.375rem .75rem;border-radius:.25rem;border:1px solid transparent;background:#0d6efd;color:#fff;text-decoration:none}
+.btn-link{background:none;border:none;color:#0d6efd}
+.card{border:1px solid #ddd;border-radius:.25rem;padding:0;background:#fff}
+.card-img-top{width:100%;height:auto}
+.row{display:flex;flex-wrap:wrap;margin:-.5rem}
+.col-md-4{width:33.3333%;padding:.5rem;box-sizing:border-box}
+@media(max-width:768px){.col-md-4{width:100%}}
+.text-muted{color:#6c757d}
+.alert{padding:.5rem .75rem;border-radius:.25rem}
+.pagination{display:flex;list-style:none;padding:0}
+.pagination .page-item{margin-right:.25rem}
+.pagination .page-link{padding:.375rem .75rem;border:1px solid #ddd;border-radius:.25rem}
+/* Star color */
+.star{font-size:1.6rem}
